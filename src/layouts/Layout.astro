@@ -85,7 +85,7 @@ const fullTitle = /serc/i.test(title) ? title : `${title} | SERC`;
           <ul class="nav__links">
             <li><a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a></li>
             <li class="nav__has-dropdown">
-              <a href="/about" class="nav__dropdown-toggle" aria-current={(Astro.url.pathname === '/about' || Astro.url.pathname.startsWith('/rehabilitators') || Astro.url.pathname.startsWith('/events') || Astro.url.pathname.startsWith('/volunteer') || Astro.url.pathname.startsWith('/rehabber-resources')) ? 'page' : undefined}>
+              <a href="/about" class="nav__dropdown-toggle" aria-current={(Astro.url.pathname === '/about' || Astro.url.pathname.startsWith('/rehabilitators') || Astro.url.pathname.startsWith('/events') || Astro.url.pathname.startsWith('/volunteer')) ? 'page' : undefined}>
                 About <span class="nav__caret">▾</span>
               </a>
               <ul class="nav__dropdown">
@@ -93,7 +93,6 @@ const fullTitle = /serc/i.test(title) ? title : `${title} | SERC`;
                 <li><a href="/rehabilitators" aria-current={Astro.url.pathname.startsWith('/rehabilitators') ? 'page' : undefined}>Our rehabilitators</a></li>
                 <li><a href="/events" aria-current={Astro.url.pathname.startsWith('/events') ? 'page' : undefined}>Events</a></li>
                 <li><a href="/volunteer" aria-current={Astro.url.pathname.startsWith('/volunteer') ? 'page' : undefined}>Volunteer</a></li>
-                <li><a href="/rehabber-resources" aria-current={Astro.url.pathname.startsWith('/rehabber-resources') ? 'page' : undefined}>For rehabbers</a></li>
               </ul>
             </li>
             <li><a href="/wildlife" aria-current={Astro.url.pathname === '/wildlife' ? 'page' : undefined}>Our patients</a></li>
@@ -108,6 +107,7 @@ const fullTitle = /serc/i.test(title) ? title : `${title} | SERC`;
             </li>
             <li><a href="/open-source" aria-current={Astro.url.pathname.startsWith('/open-source') ? 'page' : undefined}>Software</a></li>
             <li><a href="/blog" aria-current={Astro.url.pathname.startsWith('/blog') ? 'page' : undefined}>Blog</a></li>
+            <li><a href="/rehabber-resources" aria-current={Astro.url.pathname.startsWith('/rehabber-resources') ? 'page' : undefined}>Rehabbers</a></li>
             <li><a href="/contact" aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}>Contact</a></li>
           </ul>
         </nav>
@@ -168,13 +168,13 @@ const fullTitle = /serc/i.test(title) ? title : `${title} | SERC`;
           <li class="nav__mobile-sub"><a href="/rehabilitators" aria-current={Astro.url.pathname.startsWith('/rehabilitators') ? 'page' : undefined}>Our rehabilitators</a></li>
           <li class="nav__mobile-sub"><a href="/events" aria-current={Astro.url.pathname.startsWith('/events') ? 'page' : undefined}>Events</a></li>
           <li class="nav__mobile-sub"><a href="/volunteer" aria-current={Astro.url.pathname.startsWith('/volunteer') ? 'page' : undefined}>Volunteer</a></li>
-          <li class="nav__mobile-sub"><a href="/rehabber-resources" aria-current={Astro.url.pathname.startsWith('/rehabber-resources') ? 'page' : undefined}>For rehabbers</a></li>
           <li><a href="/wildlife" aria-current={Astro.url.pathname === '/wildlife' ? 'page' : undefined}>Our patients</a></li>
           <li class="nav__mobile-group-label">Field guide</li>
           <li class="nav__mobile-sub"><a href="/species" aria-current={Astro.url.pathname.startsWith('/species') ? 'page' : undefined}>Species ID</a></li>
           <li class="nav__mobile-sub"><a href="/turtle-watch" aria-current={Astro.url.pathname.startsWith('/turtle-watch') ? 'page' : undefined}>Turtle Watch</a></li>
           <li><a href="/open-source" aria-current={Astro.url.pathname.startsWith('/open-source') ? 'page' : undefined}>Software</a></li>
           <li><a href="/blog" aria-current={Astro.url.pathname.startsWith('/blog') ? 'page' : undefined}>Blog</a></li>
+          <li><a href="/rehabber-resources" aria-current={Astro.url.pathname.startsWith('/rehabber-resources') ? 'page' : undefined}>Rehabbers</a></li>
           <li><a href="/contact" aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}>Contact</a></li>
           <li class="nav__mobile-group-label">Support</li>
           <li class="nav__mobile-sub"><a href="/donate">Donate</a></li>
@@ -268,7 +268,7 @@ const fullTitle = /serc/i.test(title) ? title : `${title} | SERC`;
             track('email_click', { link_url: href });
           } else if (href === '/donate' || /zeffy|paypal|venmo|bonfire/i.test(href)) {
             track('donate_click', { link_url: href });
-          } else if (/amazon|chewy|walmart/i.test(href)) {
+          } else if (/amazon|chewy|walmart|giftdrive/i.test(href)) {
             track('wishlist_click', { link_url: href });
           }
         }, true);

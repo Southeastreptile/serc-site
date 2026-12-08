@@ -1,21 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// Shared Google Drive folder (invite-only). Manage access from Drive's sharing settings.
-const DRIVE_URL = 'https://drive.google.com/drive/folders/1sSIvS8w8yoMq8L0qwLHAMNDffQvyIkJG?usp=sharing';
+// Shared library folder (invite-only). The URL is kept out of the repo: set
+// LIBRARY_URL in a local .env file.
+const DRIVE_URL = import.meta.env.LIBRARY_URL || '';
 
 // Set to true to re-enable the access-controlled resource library section.
 const SHOW_LIBRARY = false;
 
 // Curated supplies list for rehabbers, hosted on SERC's Chewy storefront.
-const CHEWY_STOREFRONT_URL = 'https://chewpanions.chewy.com/southeastreptile';
+const CHEWY_STOREFRONT_URL = 'https://chewpanions.chewy.com/southeastreptile/list';
 
 // Publicly shareable guides and whitepapers. Add new entries here.
 const guides = [
   {
     title: 'Head-starting Eastern Box Turtles',
     description: 'Our approach to head-starting Eastern box turtle hatchlings — husbandry, measurement, and release readiness.',
-    // Stable short link; the actual Drive URL lives in the redirects block of firebase.json.
+    // Stable short link; the destination lives in the deploy redirects, not in this repo.
     url: '/guides/box-turtle-headstart',
   },
 ];
@@ -107,7 +108,7 @@ const guides = [
   </section>
 
   <!-- Access-controlled library (hidden until fleshed out; toggle SHOW_LIBRARY above) -->
-  {SHOW_LIBRARY && (
+  {SHOW_LIBRARY && DRIVE_URL && (
     <section style="padding: 3rem var(--site-gutter); max-width: var(--site-max); margin: 0 auto;">
       <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-left: 3px solid var(--color-text); padding: 2rem 2rem;">
         <div style="font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-faint); margin-bottom: 0.5rem;">Access-controlled</div>

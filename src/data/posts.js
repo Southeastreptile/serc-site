@@ -5,7 +5,7 @@ export const posts = [
     slug: 'winter-in-rehab-why-some-turtles-stay-until-spring',
     title: 'Winter in rehab: why some turtles stay with us until spring',
     date: 'November 9, 2026',
-    excerpt: 'Once Virginia nights turn cold, a turtle that is still healing cannot safely go back outside. How wild box turtles brumate, why our patients stay warm and active instead, what winter care takes, and meet Mira, who is wintering with us.',
+    excerpt: 'Once Virginia nights turn cold, a turtle that is still healing cannot safely go back outside. How wild box turtles brumate, why our patients stay warm and active instead, what winter care takes, and meet Mira and Chigger, two of the turtles wintering with us.',
     image: '/images/mira-profile.jpg',
     imageAlt: 'Mira, an eastern box turtle in rehabilitation, in profile',
     tags: ['eastern box turtle', 'winter care', 'wildlife rehabilitation'],

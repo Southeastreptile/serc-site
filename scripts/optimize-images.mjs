@@ -33,7 +33,10 @@ for (const name of files) {
   const tooWide = (meta.width ?? 0) > maxWidth;
   const tooBig = size > 400 * 1024;
   before += size;
-  if (!tooWide && !tooBig) { after += size; continue; }
+  // Embedded metadata (EXIF, IPTC, XMP) can carry GPS coordinates. Always
+  // rewrite a file that has any, even if it is already small enough.
+  const hasMeta = Boolean(meta.exif || meta.iptc || meta.xmp);
+  if (!tooWide && !tooBig && !hasMeta) { after += size; continue; }
 
   const isPng = path.extname(name).toLowerCase() === '.png';
   let pipeline = sharp(file).rotate(); // bake in EXIF orientation
@@ -45,7 +48,7 @@ for (const name of files) {
   const tmp = file + '.tmp';
   await pipeline.toFile(tmp);
   const newSize = (await stat(tmp)).size;
-  if (newSize >= size) { // never make a file bigger
+  if (newSize >= size && !hasMeta) { // never make a file bigger (unless stripping metadata)
     await rename(tmp, tmp.replace(/\.tmp$/, '.discard')).catch(() => {});
     await import('node:fs/promises').then((fs) => fs.rm(tmp.replace(/\.tmp$/, '.discard'), { force: true }));
     after += size; continue;

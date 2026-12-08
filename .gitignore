@@ -34,9 +34,18 @@ CLAUDE.md
 logs/
 *.log
 
-# Firebase
+# Deploy config and private notes (kept local)
 .firebase/
 firebase-debug.log
 firestore-debug.log
+firebase.json
+.firebaserc
+wrangler.jsonc
+wrangler.toml
+.wrangler/
+public/_redirects
+MARKETING-TODO.md
 
 *.env
+public/.assetsignore
+public/_headers

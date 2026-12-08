@@ -13,7 +13,7 @@ import Layout from '../../layouts/Layout.astro';
     "headline": "Winter in rehab: why some turtles stay with us until spring",
     "description": "Why injured box turtles can't go home once Virginia nights turn cold: how wild turtles brumate, why rehab patients stay warm and active instead, and what winter care takes.",
     "datePublished": "2026-11-09",
-    "dateModified": "2026-11-09",
+    "dateModified": "2026-11-30",
     "author": { "@type": "Person", "name": "Linda Nichols" },
     "publisher": {
       "@type": "Organization",
@@ -22,7 +22,7 @@ import Layout from '../../layouts/Layout.astro';
     },
     "image": "https://www.southeastreptile.org/images/mira-profile.jpg",
     "url": "https://www.southeastreptile.org/blog/winter-in-rehab-why-some-turtles-stay-until-spring",
-    "keywords": ["eastern box turtle", "brumation", "turtle hibernation", "wildlife rehabilitation", "overwintering turtles", "Virginia wildlife", "turtle rehab winter care"]
+    "keywords": ["eastern box turtle", "common snapping turtle", "brumation", "turtle hibernation", "wildlife rehabilitation", "overwintering turtles", "Virginia wildlife", "turtle rehab winter care"]
   }}
 >
 
@@ -35,6 +35,18 @@ import Layout from '../../layouts/Layout.astro';
   }
   .blog-post__body li { margin-bottom: 0.5rem; }
   .blog-post__body a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+  .before-after {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .before-after figure { margin: 0; }
+  .before-after img { margin: 0; width: 100%; height: auto; display: block; }
+  .before-after .img-caption { margin: 0.5rem 0 0; }
+  @media (max-width: 640px) {
+    .before-after { grid-template-columns: 1fr; }
+  }
 </style>
 
 <article class="blog-post">
@@ -82,6 +94,31 @@ import Layout from '../../layouts/Layout.astro';
       Many box turtles also return to the same overwintering areas year after year. Research here
       in Virginia suggests juveniles may pick poorer sites than adults in their first winters,
       which leaves them more exposed to the cold.
+    </p>
+
+    <h2>What snapping turtles do in winter</h2>
+    <p>
+      Common snapping turtles (<em>Chelydra serpentina</em>) take the opposite approach. They
+      spend the winter underwater, resting on the bottom of a pond or tucked into the mud, often
+      under a layer of ice. For months they cannot come up for air.
+    </p>
+    <p>
+      Cold is what makes that possible. In water just above freezing, a turtle's metabolism slows
+      so far that it needs very little oxygen, and it can absorb what it needs straight from the
+      water through its skin and the lining of its mouth.
+    </p>
+    <p>
+      You may have heard that turtles get through winter by breathing through their butts. It is
+      a great story, and some Australian turtles really do pull oxygen from the water through
+      sacs in the cloaca. But when researchers tested North American turtles in cold water, they
+      found little to no breathing happening back there. For our snapping turtles, the skin and
+      mouth do the work.
+    </p>
+    <p>
+      When the oxygen in an iced-over pond runs out, snapping turtles have one more trick. They
+      can switch to a metabolism that needs no oxygen at all, and in lab studies they have
+      survived more than 100 days that way. It comes at a cost: acid builds up in their bodies
+      all winter, so they emerge in spring sluggish and sore, and need to bask to recover.
     </p>
 
     <h2>Why our patients don't brumate</h2>
@@ -140,11 +177,37 @@ import Layout from '../../layouts/Layout.astro';
       in the future. She seems to think so too!
     </p>
 
+    <h2>Meet Chigger</h2>
+    <p>
+      Chigger is a common snapping turtle (<em>Chelydra serpentina</em>), a species native to
+      Virginia. Snapping turtles have a fierce reputation, but they are mostly calm, quiet animals
+      that hold still and keep to themselves. Until provoked, that is.
+    </p>
+    <p>
+      Chigger came in lethargic, with inflammation in her eyes.
+    </p>
+    <div class="before-after">
+      <figure>
+        <img src="/images/chigger-before.jpeg" alt="Close-up of Chigger the common snapping turtle at intake, with a swollen, inflamed eye" width="1600" height="900" loading="lazy" />
+        <figcaption class="img-caption">Chigger at intake, with inflamed eyes.</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/chigger-after.jpeg" alt="Chigger the common snapping turtle facing the camera with both eyes open" width="1600" height="900" loading="lazy" />
+        <figcaption class="img-caption">Chigger now, eyes open and alert.</figcaption>
+      </figure>
+    </div>
+    <p>
+      She has already made major improvement. Like Mira, she is staying warm and active with us
+      instead of settling into cold mud for the winter, so her body can keep fighting what
+      brought her in.
+    </p>
+
     <h2>How you can help</h2>
     <p>
-      Keeping Mira and every other winter patient going takes lighting, water filtration, and
-      substrate, and a lot of it. If you would like to help, our Amazon and Chewy wishlists
-      have exactly what we use. You can find them on our <a href="/donate">donate page</a>.
+      Keeping Mira, Chigger, and every other winter patient going takes lighting, water filtration, and
+      substrate, and a lot of it. If you would like to help, our winter gift drive and our
+      Amazon and Chewy wishlists have exactly what we use. You can find them on our
+      <a href="/donate">donate page</a>.
     </p>
     <p>
       Every item goes straight to the turtles. Come spring, we hope to be posting a lot of
@@ -168,7 +231,16 @@ import Layout from '../../layouts/Layout.astro';
       Moon, A. (2011).
       <a href="https://scholarscompass.vcu.edu/etd/644" target="_blank" rel="noopener">Juvenile and adult eastern box turtle hibernation, Charles City County, VA</a>.
       Master's thesis, Virginia Commonwealth University. ·
-      Veterinary Information Network (VIN). Chelonian shell anatomy and healing.
+      Veterinary Information Network (VIN). Chelonian shell anatomy and healing. ·
+      Bulté, G. (2024).
+      <a href="https://theconversation.com/no-overwintering-turtles-dont-breathe-through-their-butts-getting-to-the-bottom-of-a-popular-misconception-224331" target="_blank" rel="noopener">No, overwintering turtles don't breathe through their butts</a>.
+      <em>The Conversation</em>. ·
+      Litzgus, J. (2017).
+      <a href="https://www.pbs.org/newshour/science/the-secret-to-turtle-hibernation-butt-breathing" target="_blank" rel="noopener">The secret to turtle hibernation</a>.
+      <em>The Conversation</em>, via PBS NewsHour. ·
+      Reese, S. A., Jackson, D. C., &amp; Ultsch, G. R. (2002).
+      The physiology of overwintering in a turtle that occupies multiple habitats, the common snapping turtle (<em>Chelydra serpentina</em>).
+      <em>Physiological and Biochemical Zoology</em>, 75(5), 432-438.
     </div>
 
   </div>
