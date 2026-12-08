@@ -19,18 +19,6 @@ npm run build
 
 The static site is written to `dist/` and can be served by any static host. Deploy configuration is kept out of this repository.
 
-## Project layout
-
-- `src/layouts/Layout.astro`: nav, footer, `<head>` (SEO, JSON-LD, GA4)
-- `src/pages/`: one file per page; blog posts in `src/pages/blog/`
-- `src/data/posts.js`: blog list, newest first
-- `src/data/events.js`: events with ISO dates; drives `/events` and the homepage event banner
-- `src/content/species/*.json`: field guide data
-- `src/styles/global.css`: design tokens and shared styles
-- `public/images/`, `public/guides/`: images and self-hosted PDFs (lowercase filenames). After adding photos, run `npm run images` to resize and compress them for the web.
-
-Pages: Home, About, Our Rehabilitators, Our Patients, Field Guide, Turtle Watch, Software, Blog, Events, Rehabber Resources, Contact, Donate, Merch, Triage, Intake, Privacy, Sign Up (email list), an unlisted Get Permitted guide, and a 404. Agent and contributor notes live in `AGENTS.md`.
-
 ## Common edits
 
 - **Blog post**: copy an existing post in `src/pages/blog/`, then add an entry to the top of `src/data/posts.js`.
